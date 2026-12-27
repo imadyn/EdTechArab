@@ -7,14 +7,8 @@
 
 **🇫🇷 [Version française disponible dans README_fr.md](README_fr.md)**
 
-**FiboTri-Tachkil** is an open-source, neuro-symbolic Arabic diacritization (*Tachkīl*) corrector and phonological scaffolding platform designed for **Arabic-speaking dyslexic learners**. It combines deep sequence modeling (**`FiboTriTransformer200`** and **`FiboTriNet200`**) with the algebraic invariants of **Al-Khalīl's Fibonacci automaton** ($A_\Omega$, **hard penalty $-10^4$** on the 49 forbidden transitions), **exact Forward-Backward CRF-NLL** transition learning ($\mathbf{T}_{\text{eff}} = \mathbf{T} + A_\Omega$), a 5-rule inter-word ***Alif Sandhi*** transducer, a **Levenshtein + CRF differential diagnostic engine**, **neural Arabic TTS** (`edge-tts` + offline fallback), and direct coupling with **Metarab** (*'Ilm al-'Arūḍ*: 16 *Buḥūr*, 47 *Tafā'īl*, and 7,521 rhythmic signatures in **MySQL 8.0**).
+**FiboTri-Tachkil** is an open-source, neuro-symbolic Arabic diacritization (*Tachkīl*) corrector and phonological scaffolding platform designed for **Arabic-speaking dyslexic learners**. It combines deep sequence modeling (**`FiboTriTransformer200`** and **`FiboTriNet200`**) with the algebraic invariants of **Al-Khalīl's Fibonacci automaton** ($A_\Omega$, **hard penalty $-10^4$** on the 49 forbidden transitions), **exact Forward-Backward CRF-NLL** transition learning ($\mathbf{T}_{\text{eff}} = \mathbf{T} + A_\Omega$), a 5-rule inter-word ***Alif Sandhi*** transducer, a **Levenshtein + CRF differential diagnostic engine**, **neural Arabic TTS** (`edge-tts` + offline fallback), and direct coupling with **Metarabia** (*'Ilm al-'Arūḍ*: 16 *Buḥūr*, 47 *Tafā'īl*, and 7,521 rhythmic signatures in **MySQL 8.0**).
 
-**Foundational References & Updated Manuscript:**
-- [Rhythms of Arabic words and Fibonacci words (Benkoudad, Azizi & El Amrani, 2021)](docs/articles/Arab_Fibo_Article_1.pdf)
-- [From the Fibonacci Sequence to Tripolar Modal Logic (Kharbach, Benkoudad & Kaddari, 2026)](docs/articles/Arab_Fibo_Article_2.pdf)
-- [Accompanying Manuscript (Updated with Exact CRF-NLL & DER/WER Tables)](docs/FiboTri_Tachkil_Dyslexia_LNNS_EN_CRF_NLL.docx)
-
----
 
 ## 1. Key Innovations
 
@@ -62,7 +56,7 @@ Open **`http://127.0.0.1:8000`**. The top-level navigation is streamlined into *
 1. **Dyslexia Corrector: Differential Diagnosis & Scaffolding** *(Default Home Page)*: differential diagnosis, accessibility toolbar (font size `A/A+/A++`, Dyslexia+ word spacing, warm cream anti-glare theme), live `FiboTriTransformer200` / `FiboTriNet200` selector, direct bridge to the Modal Lab & Metarab, 3 adaptive modes & Arabic TTS.
 2. **FiboTri-Tachkil Laboratory** *(Hub opening the 5 scientific sub-tabs)*:
    - **1. Input Lab & Modal Inspector** ($\le 200$ letters): vocalization, tripolar modal ribbon $V=\{0,1,2,3,\phi\}$, Sandhi trace & 3-state automaton animation.
-   - **2. Poetic Scansion — Metarab (*'Ilm al-'Arūḍ*)**: Bayt scansion (*Ṣadr* + *'Ajuz*), *Tafā'īl* search, morpho-prosodic word analyzer & 16 *Buḥūr* referential.
+   - **2. Poetic Scansion — Metarabia (*'Ilm al-'Arūḍ*)**: Bayt scansion (*Ṣadr* + *'Ajuz*), *Tafā'īl* search, morpho-prosodic word analyzer & 16 *Buḥūr* referential.
    - **3. Corpus Manager & Al-Khalīl Filter**: MySQL dataset catalog, ingestion adjusted by data type, anti-`00` repair audit.
    - **4. Neuro-Symbolic Training Console**: composite loss hyperparameters ($\alpha, \beta, \gamma, \delta$) & architecture selector.
    - **5. Benchmark & Export**: verified published SOTA vs. measured PoC ablation, *Dys-Tashkeel Benchmark*, runtime profiling, state-space reduction ($R_n, u_n, T_n$ vs $13^n$) & LaTeX / CSV export.
