@@ -1,0 +1,26 @@
+{
+  "endpoint": "http://127.0.0.1:8000/api/v1/vocalize",
+  "architecture": "FiboTriTransformer200",
+  "neural_inference_mode": "pytorch_active",
+  "checkpoint_file": "fibotritransformer200_poc.pt",
+  "model_parameters": 2180384,
+  "num_requests": 100,
+  "warmup_requests": 5,
+  "source_corpus": "test.txt",
+  "total_active_letters": 7238,
+  "mean_active_letters_per_seg": 72.38,
+  "total_pvr_violations": 0,
+  "pvr_rate_pct": 0.0,
+  "end_to_end_http_latency_ms": {
+    "mean": 46.69,
+    "median": 41.29,
+    "p95": 82.38,
+    "min": 15.77,
+    "max": 155.3
+  },
+  "server_inference_latency_ms": {
+    "mean": 37.06,
+    "median": 33.35
+  },
+  "throughput_seg_per_sec": 21.42
+}

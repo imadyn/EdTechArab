@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <!-- Crisp arrowheads -->
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F172A"/>
+    </marker>
+    <!-- Subtle card shadow -->
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <!-- Database cylinder gradients -->
+    <linearGradient id="db-body-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DDD6FE"/>
+      <stop offset="28%" stop-color="#F5F3FF"/>
+      <stop offset="72%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <linearGradient id="db-top-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#DDD6FE"/>
+    </linearGradient>
+    <!-- Subtle blue tint for client/gateway surfaces -->
+    <linearGradient id="gateway-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <!-- Subtle teal tint for application boxes -->
+    <linearGradient id="app-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+    <!-- Subtle slate tint for training box -->
+    <linearGradient id="app-grad-alt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure white publication background -->
+  <rect x="0" y="0" width="1100" height="480" fill="#FFFFFF"/>
+
+  <!-- Subtle outer frame for clean Word placement -->
+  <rect x="10" y="10" width="1080" height="460" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Soft column header tint band -->
+  <rect x="11" y="11" width="1078" height="68" rx="7" fill="#F8FAFC"/>
+  <line x1="11" y1="79" x2="1089" y2="79" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Vertical dashed tier dividers -->
+  <line x1="254" y1="18" x2="254" y2="442" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="554" y1="18" x2="554" y2="442" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="876" y1="18" x2="876" y2="442" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+  <!-- =========================================================
+       COLUMN HEADERS (ACADEMIC BADGE + TIER TITLE + ROLE)
+       ========================================================= -->
+  <!-- Tier 1 Header -->
+  <g transform="translate(133, 0)">
+    <rect x="-34" y="19" width="68" height="17" rx="8.5" fill="#FEF3C7" stroke="#D97706" stroke-width="0.9"/>
+    <text x="0" y="31" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E" letter-spacing="0.6">TIER 1</text>
+    <text x="0" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Presentation Tier</text>
+    <text x="0" y="69" text-anchor="middle" font-size="10.2" font-style="italic" fill="#475569">User Interface</text>
+  </g>
+
+  <!-- Tier 2 Header -->
+  <g transform="translate(404, 0)">
+    <rect x="-34" y="19" width="68" height="17" rx="8.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="0.9"/>
+    <text x="0" y="31" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E40AF" letter-spacing="0.6">TIER 2</text>
+    <text x="0" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">API Gateway Tier</text>
+    <text x="0" y="69" text-anchor="middle" font-size="10.2" font-style="italic" fill="#475569">API / Caching / Security</text>
+  </g>
+
+  <!-- Tier 3 Header -->
+  <g transform="translate(715, 0)">
+    <rect x="-34" y="19" width="68" height="17" rx="8.5" fill="#CCFBF1" stroke="#0F766E" stroke-width="0.9"/>
+    <text x="0" y="31" text-anchor="middle" font-size="9.2" font-weight="700" fill="#115E59" letter-spacing="0.6">TIER 3</text>
+    <text x="0" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Application Tier</text>
+    <text x="0" y="69" text-anchor="middle" font-size="10.2" font-style="italic" fill="#475569">Business Logic &amp; Inference</text>
+  </g>
+
+  <!-- Tier 4 Header -->
+  <g transform="translate(982, 0)">
+    <rect x="-34" y="19" width="68" height="17" rx="8.5" fill="#EDE9FE" stroke="#6D28D9" stroke-width="0.9"/>
+    <text x="0" y="31" text-anchor="middle" font-size="9.2" font-weight="700" fill="#5B21B6" letter-spacing="0.6">TIER 4</text>
+    <text x="0" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Data Tier</text>
+    <text x="0" y="69" text-anchor="middle" font-size="10.2" font-style="italic" fill="#475569">Persistence</text>
+  </g>
+
+  <!-- =========================================================
+       CONNECTORS (DRAWN BEHIND BOXES FOR CLEAN ENDPOINTS)
+       ========================================================= -->
+  <!-- Clients -> API Gateway (dashed) -->
+  <line x1="226" y1="168" x2="269" y2="232" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <line x1="202" y1="350" x2="269" y2="298" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+
+  <!-- API Gateway -> LB / Dispatcher (solid internal dispatch) -->
+  <line x1="422" y1="266" x2="446" y2="266" stroke="#0F172A" stroke-width="2" marker-end="url(#arrow-solid)"/>
+
+  <!-- LB / Dispatcher -> 3 Application Service Boxes (dashed) -->
+  <line x1="542" y1="246" x2="573" y2="147" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <line x1="542" y1="266" x2="573" y2="273" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <line x1="542" y1="286" x2="573" y2="392" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+
+  <!-- 3 Application Service Boxes -> Compact DB Cylinder (dashed) -->
+  <line x1="856" y1="147" x2="901" y2="238" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <line x1="856" y1="273" x2="901" y2="266" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+  <line x1="856" y1="392" x2="901" y2="294" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+
+  <!-- =========================================================
+       TIER 1: PRESENTATION TIER (LAPTOP + MOBILE GLYPHS)
+       ========================================================= -->
+  <!-- Desktop Web Client (Laptop) -->
+  <g filter="url(#card-shadow)">
+    <!-- Outer laptop bezel -->
+    <rect x="44" y="102" width="178" height="114" rx="8" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.2"/>
+    <!-- Inner screen -->
+    <rect x="52" y="110" width="162" height="98" rx="4" fill="#FFFFFF"/>
+    <!-- Tiny camera dot -->
+    <circle cx="133" cy="106" r="1.6" fill="#BFDBFE"/>
+    <!-- Laptop base -->
+    <rect x="28" y="216" width="210" height="11" rx="4" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1"/>
+    <rect x="112" y="216" width="42" height="4" rx="2" fill="#93C5FD"/>
+  </g>
+  <!-- Desktop text -->
+  <text x="133" y="131" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F172A">Desktop Web Client</text>
+  <line x1="68" y1="138" x2="198" y2="138" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="133" y="156" text-anchor="middle" font-size="9.6" fill="#1E293B">Dyslexia Corrector (Modes 1–3)</text>
+  <text x="133" y="173" text-anchor="middle" font-size="9.6" fill="#1E293B">FiboTri Laboratory</text>
+  <text x="133" y="187" text-anchor="middle" font-size="9.0" fill="#475569">Multilingual UI (FR / EN / AR)</text>
+  <text x="133" y="201" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1D4ED8">HTTPS / JSON</text>
+
+  <!-- Mobile / Tablet Client -->
+  <g filter="url(#card-shadow)">
+    <!-- Outer device frame -->
+    <rect x="64" y="264" width="138" height="164" rx="14" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1.2"/>
+    <!-- Speaker bar -->
+    <rect x="116" y="272" width="34" height="3.8" rx="1.9" fill="#93C5FD"/>
+    <!-- Inner screen -->
+    <rect x="72" y="282" width="122" height="128" rx="4" fill="#FFFFFF"/>
+    <!-- Home bar -->
+    <rect x="116" y="417" width="34" height="4" rx="2" fill="#93C5FD"/>
+  </g>
+  <!-- Mobile text -->
+  <text x="133" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Mobile / Tablet</text>
+  <text x="133" y="319" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Client</text>
+  <line x1="88" y1="327" x2="178" y2="327" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="133" y="346" text-anchor="middle" font-size="9.6" fill="#1E293B">Adaptive Reading UI</text>
+  <text x="133" y="364" text-anchor="middle" font-size="9.6" fill="#1E293B">Disambiguated</text>
+  <text x="133" y="378" text-anchor="middle" font-size="9.6" fill="#1E293B">Arabic TTS</text>
+  <text x="133" y="399" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1D4ED8">Responsive HTML5</text>
+
+  <!-- =========================================================
+       TIER 2: API GATEWAY TIER (API GATEWAY + LB / DISPATCHER)
+       ========================================================= -->
+  <!-- API Gateway Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="270" y="190" width="152" height="152" rx="7" fill="url(#gateway-grad)" stroke="#1D4ED8" stroke-width="1.6"/>
+    <!-- Accent top bar -->
+    <rect x="270" y="190" width="152" height="28" rx="6" fill="#1D4ED8"/>
+    <rect x="270" y="208" width="152" height="10" fill="#1D4ED8"/>
+  </g>
+  <text x="346" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">API Gateway</text>
+  <text x="346" y="242" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0F172A">FastAPI REST &amp; Security</text>
+  <line x1="286" y1="252" x2="406" y2="252" stroke="#93C5FD" stroke-width="0.9"/>
+  <text x="346" y="271" text-anchor="middle" font-size="9.6" fill="#1E293B">Window Bound</text>
+  <text x="346" y="286" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF">N<tspan baseline-shift="sub" font-size="7.4">max</tspan> ≤ 200</text>
+  <line x1="286" y1="296" x2="406" y2="296" stroke="#93C5FD" stroke-width="0.9"/>
+  <text x="346" y="314" text-anchor="middle" font-size="9.5" fill="#1E293B">TTS &amp; Model Caching</text>
+  <text x="346" y="329" text-anchor="middle" font-size="8.6" fill="#475569">Rate-Limit &amp; Validation</text>
+
+  <!-- LB / Dispatcher Box -->
+  <g filter="url(#card-shadow)">
+    <rect x="448" y="218" width="94" height="96" rx="7" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.6"/>
+    <rect x="448" y="218" width="94" height="26" rx="6" fill="#1E40AF"/>
+    <rect x="448" y="234" width="94" height="10" fill="#1E40AF"/>
+  </g>
+  <text x="495" y="235" text-anchor="middle" font-size="10.6" font-weight="700" fill="#FFFFFF">LB / Dispatch</text>
+  <text x="495" y="266" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0F172A">Uvicorn</text>
+  <text x="495" y="281" text-anchor="middle" font-size="9.4" fill="#334155">ThreadPool</text>
+  <text x="495" y="299" text-anchor="middle" font-size="8.5" fill="#475569">Async Workers</text>
+
+  <!-- =========================================================
+       TIER 3: APPLICATION TIER (3 STACKED SERVICE BOXES)
+       ========================================================= -->
+  <!-- Service 1: Neuro-Symbolic Engine -->
+  <g filter="url(#card-shadow)">
+    <rect x="574" y="92" width="282" height="110" rx="7" fill="url(#app-grad)" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="574" y="92" width="282" height="26" rx="6" fill="#0F766E"/>
+    <rect x="574" y="108" width="282" height="10" fill="#0F766E"/>
+  </g>
+  <text x="715" y="109" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFFFFF">1. Neuro-Symbolic Engine</text>
+  <text x="715" y="140" text-anchor="middle" font-size="9.9" fill="#0F172A">Alif Sandhi &amp; Fibonacci Algebra</text>
+  <text x="715" y="159" text-anchor="middle" font-size="9.9" font-weight="600" fill="#115E59">FiboTriNet200 / Transformer200</text>
+  <line x1="598" y1="169" x2="832" y2="169" stroke="#99F6E4" stroke-width="0.9"/>
+  <text x="715" y="187" text-anchor="middle" font-size="9.6" fill="#1E293B">Viterbi-CRF (<tspan font-weight="700">T + A</tspan><tspan baseline-shift="sub" font-size="7.2" font-weight="700">Ω</tspan>, PVR = 0.00%)</text>
+
+  <!-- Service 2: Remediation & Prosody -->
+  <g filter="url(#card-shadow)">
+    <rect x="574" y="218" width="282" height="110" rx="7" fill="url(#app-grad)" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="574" y="218" width="282" height="26" rx="6" fill="#0F766E"/>
+    <rect x="574" y="234" width="282" height="10" fill="#0F766E"/>
+  </g>
+  <text x="715" y="235" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFFFFF">2. Remediation &amp; Prosody</text>
+  <text x="715" y="266" text-anchor="middle" font-size="9.9" fill="#0F172A">Triple Levenshtein &amp; Severity λ</text>
+  <text x="715" y="285" text-anchor="middle" font-size="9.9" fill="#1E293B">Scaffolding (Modes 1–3) &amp; TTS</text>
+  <line x1="598" y1="295" x2="832" y2="295" stroke="#99F6E4" stroke-width="0.9"/>
+  <text x="715" y="313" text-anchor="middle" font-size="9.6" font-weight="600" fill="#115E59">Metarab Scansion (&#x2018;Ilm al-&#x2018;Arūḍ)</text>
+
+  <!-- Service 3: Training & Benchmark -->
+  <g filter="url(#card-shadow)">
+    <rect x="574" y="344" width="282" height="96" rx="7" fill="url(#app-grad-alt)" stroke="#334155" stroke-width="1.5"/>
+    <rect x="574" y="344" width="282" height="26" rx="6" fill="#334155"/>
+    <rect x="574" y="360" width="282" height="10" fill="#334155"/>
+  </g>
+  <text x="715" y="361" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFFFFF">3. Training &amp; Benchmark</text>
+  <text x="715" y="394" text-anchor="middle" font-size="9.9" font-weight="600" fill="#0F172A">PyTorch Trainer (CE / CRF-NLL)</text>
+  <line x1="598" y1="404" x2="832" y2="404" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="715" y="422" text-anchor="middle" font-size="9.6" fill="#1E293B">Auto test.txt Eval &amp; SOTA Export</text>
+
+  <!-- =========================================================
+       TIER 4: DATA TIER (COMPACT DATABASE CYLINDER)
+       ========================================================= -->
+  <g filter="url(#card-shadow)">
+    <!-- Cylinder body -->
+    <path d="M 903 216 L 903 316 A 79 20 0 0 0 1061 316 L 1061 216 Z" fill="url(#db-body-grad)" stroke="#6D28D9" stroke-width="1.6"/>
+    <!-- Cylinder top ellipse -->
+    <ellipse cx="982" cy="216" rx="79" ry="20" fill="url(#db-top-grad)" stroke="#6D28D9" stroke-width="1.6"/>
+    <!-- Subtle inner rim curve -->
+    <path d="M 909 221 A 73 16 0 0 0 1055 221" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity="0.75"/>
+  </g>
+  <!-- Cylinder text -->
+  <text x="982" y="257" text-anchor="middle" font-size="11.4" font-weight="700" fill="#0F172A">MySQL 8.0 &amp;</text>
+  <text x="982" y="272" text-anchor="middle" font-size="11.4" font-weight="700" fill="#0F172A">Local Store</text>
+  <line x1="922" y1="282" x2="1042" y2="282" stroke="#A78BFA" stroke-width="0.9"/>
+  <text x="982" y="299" text-anchor="middle" font-size="9.4" fill="#3B0764">Corpora, Logs</text>
+  <text x="982" y="313" text-anchor="middle" font-size="9.4" fill="#3B0764">&amp; Checkpoints</text>
+
+  <!-- Compact persistence note below cylinder -->
+  <rect x="910" y="350" width="144" height="22" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="0.9"/>
+  <text x="982" y="364.5" text-anchor="middle" font-size="8.6" font-weight="600" fill="#5B21B6">SQL · .pt Weights · TTS Cache</text>
+
+  <!-- =========================================================
+       FOOTER LEGEND STRIP
+       ========================================================= -->
+  <line x1="11" y1="442" x2="1089" y2="442" stroke="#E2E8F0" stroke-width="1"/>
+  <g transform="translate(30, 456)" font-size="9.1" fill="#475569">
+    <!-- Dashed arrow legend -->
+    <line x1="0" y1="0" x2="28" y2="0" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-dashed)"/>
+    <text x="36" y="3">Service / Data Flow</text>
+
+    <!-- Solid arrow legend -->
+    <line x1="152" y1="0" x2="180" y2="0" stroke="#0F172A" stroke-width="2" marker-end="url(#arrow-solid)"/>
+    <text x="188" y="3">Internal Dispatch</text>
+
+    <!-- Vertical separator legend -->
+    <line x1="300" y1="-6" x2="300" y2="6" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <text x="309" y="3">Architectural Tier Boundary</text>
+
+    <!-- Color key pills -->
+    <g transform="translate(476, 0)">
+      <rect x="0" y="-5" width="10" height="10" rx="2" fill="#1D4ED8"/>
+      <text x="15" y="3">Client / Gateway</text>
+
+      <rect x="112" y="-5" width="10" height="10" rx="2" fill="#0F766E"/>
+      <text x="127" y="3">Inference &amp; Remediation</text>
+
+      <rect x="260" y="-5" width="10" height="10" rx="2" fill="#334155"/>
+      <text x="275" y="3">Training &amp; Evaluation</text>
+
+      <rect x="394" y="-5" width="10" height="10" rx="2" fill="#6D28D9"/>
+      <text x="409" y="3">Data Persistence</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,114 @@
+{
+  "architecture": "FiboTriNet200",
+  "parameters": 4326816,
+  "device": "cpu",
+  "torch_version": "2.8.0+cpu",
+  "corpus": "Fadel et al. (2019) / Tashkeela (curated valid Fibonacci segments, L <= 140)",
+  "total_segments": 5000,
+  "split": {
+    "train": 4000,
+    "val": 500,
+    "test": 500
+  },
+  "hyperparams": {
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 0.002,
+    "seed": 42
+  },
+  "configurations": {
+    "unconstrained_softmax_ce": {
+      "label": "Unconstrained Softmax (L_CE)",
+      "train_sec": 376.2,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0106,
+          "val_der_pct": 19.44,
+          "val_wer_pct": 49.32,
+          "val_pvr_pct": 0.22,
+          "epoch_sec": 129.1
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4708,
+          "val_der_pct": 14.63,
+          "val_wer_pct": 39.21,
+          "val_pvr_pct": 0.29,
+          "epoch_sec": 130.1
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3408,
+          "val_der_pct": 11.75,
+          "val_wer_pct": 32.13,
+          "val_pvr_pct": 0.27,
+          "epoch_sec": 117.0
+        }
+      ],
+      "test": {
+        "der_pct": 11.79,
+        "der_excl_phi_pct": 13.76,
+        "wer_pct": 31.76,
+        "pvr_pct": 0.3,
+        "pvr_violations": 68,
+        "test_tokens": 26890,
+        "test_words": 6804,
+        "latency_ms_per_seg": 29.88
+      }
+    },
+    "soft_constrained": {
+      "label": "Soft-Constrained (+ L_Fibo + D_KL)",
+      "train_sec": 365.0,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 2.4463,
+          "val_der_pct": 30.99,
+          "val_wer_pct": 69.26,
+          "val_pvr_pct": 0.63,
+          "epoch_sec": 126.9
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8174,
+          "val_der_pct": 18.51,
+          "val_wer_pct": 48.18,
+          "val_pvr_pct": 0.3,
+          "epoch_sec": 119.8
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5272,
+          "val_der_pct": 14.69,
+          "val_wer_pct": 39.35,
+          "val_pvr_pct": 0.21,
+          "epoch_sec": 118.4
+        }
+      ],
+      "test": {
+        "der_pct": 14.27,
+        "der_excl_phi_pct": 16.7,
+        "wer_pct": 38.45,
+        "pvr_pct": 0.16,
+        "pvr_violations": 37,
+        "test_tokens": 26890,
+        "test_words": 6804,
+        "latency_ms_per_seg": 29.5
+      }
+    },
+    "full_fibotri_viterbi_crf": {
+      "label": "Full FiboTri-Tachkil (+ Viterbi-CRF A_Ω)",
+      "test": {
+        "der_pct": 14.24,
+        "der_excl_phi_pct": 16.67,
+        "wer_pct": 38.37,
+        "pvr_pct": 0.0,
+        "pvr_violations": 0,
+        "test_tokens": 26890,
+        "test_words": 6804,
+        "latency_ms_per_seg": 35.82
+      }
+    }
+  }
+}

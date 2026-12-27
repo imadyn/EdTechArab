@@ -1,0 +1,67 @@
+{
+  "benchmark": "Dys-Tashkeel Synthetic Benchmark",
+  "source_corpus": "Fadel et al. (2019) / Tashkeela (test + val splits)",
+  "seed": 42,
+  "gold_sentences_count": 300,
+  "total_perturbed_instances": 1199,
+  "categories": {
+    "VOCALIC_OMISSION": {
+      "label": "Vocalic Omissions (y_t^(user) = Ø)",
+      "instances": 300,
+      "tp": 283,
+      "fp": 0,
+      "fn": 17,
+      "precision_pct": 100.0,
+      "recall_pct": 94.33,
+      "f1_pct": 97.08,
+      "mean_severity_lambda": 7404.92,
+      "mean_local_delta_s_t": 251.25,
+      "mean_delta_global_norm": 0.6234
+    },
+    "POLARITY_SUBSTITUTION": {
+      "label": "Polarity Substitutions",
+      "instances": 300,
+      "tp": 280,
+      "fp": 0,
+      "fn": 20,
+      "precision_pct": 100.0,
+      "recall_pct": 93.33,
+      "f1_pct": 96.55,
+      "mean_severity_lambda": 2.12,
+      "mean_local_delta_s_t": 2.27,
+      "mean_delta_global_norm": 0.0098
+    },
+    "GEMINATION_PROLONGATION_DEFICIT": {
+      "label": "Gemination & Prolongation Deficits",
+      "instances": 299,
+      "tp": 274,
+      "fp": 0,
+      "fn": 25,
+      "precision_pct": 100.0,
+      "recall_pct": 91.64,
+      "f1_pct": 95.64,
+      "mean_severity_lambda": 4.14,
+      "mean_local_delta_s_t": 4.5,
+      "mean_delta_global_norm": 0.0193
+    },
+    "INTER_WORD_SANDHI_BREAK": {
+      "label": "Inter-Word Sandhi Breaks",
+      "instances": 300,
+      "tp": 300,
+      "fp": 3,
+      "fn": 0,
+      "precision_pct": 99.01,
+      "recall_pct": 100.0,
+      "f1_pct": 99.5,
+      "mean_severity_lambda": 13971.15,
+      "mean_local_delta_s_t": 10.34,
+      "mean_delta_global_norm": 1.0
+    }
+  },
+  "macro_average": {
+    "precision_pct": 99.75,
+    "recall_pct": 94.83,
+    "f1_pct": 97.19,
+    "mean_severity_lambda": 5345.58
+  }
+}

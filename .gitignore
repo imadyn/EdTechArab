@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Large datasets & local runtime artifacts
+data/tashkeela/
+data/hf_arabic_text_diacritization/
+data/cache/
+data/checkpoints/
+data/uploads/
+data/tts_cache/
+data/tts_models/
+data/*.db
+data/*.sqlite*
+
+# Trained checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Environment & local secrets
+.env
+.env.*
+
+# OS / Editor / Office lock files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+~$*.docx
+*.bak.docx

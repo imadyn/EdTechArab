@@ -1,0 +1,69 @@
+{
+  "protocol": "FiboTri-Tachkil Studio CPU Training (Axes A & B + CRF-NLL — Pre-LN, packed BiLSTM, 2-phase curriculum, Warmup+Cosine LR, exact Forward-Backward CRF-NLL)",
+  "device": "cpu",
+  "threads": 2,
+  "seed": 42,
+  "corpus": "Fadel et al. (2019) / Tashkeela (train.txt + 4x22 canonical demo sentences; strict val.txt & unseen test.txt)",
+  "test_evaluation_protocol": {
+    "corpus_split": "data/tashkeela/test.txt (curated valid Fibonacci MSA segments, 15 <= L <= 120, unseen)",
+    "num_segments": 200,
+    "total_tokens": 10726,
+    "total_words": 2660,
+    "decoder": "Viterbi-CRF A_Omega with learned crf.transitions (hard penalty -10000 on 49 forbidden transitions)",
+    "evaluated_at": "2026-12-27T15:07:36.242067Z"
+  },
+  "models": {
+    "FiboTriNet200": {
+      "architecture": "FiboTriNet200",
+      "checkpoint_file": "fibotrinet200_poc.pt",
+      "parameters": 4326816,
+      "init_kwargs": {},
+      "train_segments": 27019,
+      "val_segments": 1334,
+      "epochs": 6,
+      "val_der_pct": 3.78,
+      "val_wer_pct": 11.1,
+      "val_pvr_pct": 0.0,
+      "crf_nll_trained": true,
+      "test_der_with_case_pct": 3.78,
+      "test_der_without_case_pct": 3.05,
+      "test_wer_with_case_pct": 11.02,
+      "test_wer_without_case_pct": 6.54,
+      "test_pvr_pct": 0.0,
+      "test_latency_ms_per_seg": 30.7,
+      "train_sec": 63903.3,
+      "trained_at": "2026-12-27T15:07:36.242067Z"
+    },
+    "FiboTriTransformer200": {
+      "architecture": "FiboTriTransformer200",
+      "checkpoint_file": "fibotritransformer200_poc.pt",
+      "parameters": 2180384,
+      "init_kwargs": {
+        "cnn_kernels": [
+          3,
+          5
+        ],
+        "d_model": 192,
+        "dim_feedforward": 512,
+        "num_transformer_layers": 4,
+        "nhead": 6,
+        "norm_first": true
+      },
+      "train_segments": 13658,
+      "val_segments": 719,
+      "epochs": 3,
+      "val_der_pct": 9.16,
+      "val_wer_pct": 26.85,
+      "val_pvr_pct": 0.0,
+      "crf_nll_trained": true,
+      "test_der_with_case_pct": 9.33,
+      "test_der_without_case_pct": 6.74,
+      "test_wer_with_case_pct": 27.86,
+      "test_wer_without_case_pct": 15.71,
+      "test_pvr_pct": 0.0,
+      "test_latency_ms_per_seg": 21.6,
+      "train_sec": 1559.1,
+      "trained_at": "2026-12-26T07:28:03.898772Z"
+    }
+  }
+}
