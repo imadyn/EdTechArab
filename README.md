@@ -7,7 +7,7 @@
 
 **🇫🇷 [Version française disponible dans README_fr.md](README_fr.md)**
 
-**FiboTri-Tachkil** is an open-source, neuro-symbolic Arabic diacritization (*Tachkīl*) corrector and phonological scaffolding platform designed for **Arabic-speaking dyslexic learners**. It combines deep sequence modeling (**`FiboTriTransformer200`** and **`FiboTriNet200`**) with the algebraic invariants of **Al-Khalīl's Fibonacci automaton** ($A_\Omega$, **hard penalty $-10^4$** on the 49 forbidden transitions), **exact Forward-Backward CRF-NLL** transition learning ($\mathbf{T}_{\text{eff}} = \mathbf{T} + A_\Omega$), a 5-rule inter-word ***Alif Sandhi*** transducer, a **Levenshtein + CRF differential diagnostic engine**, **neural Arabic TTS** (`edge-tts` + offline fallback), and direct coupling with **Metarabia** (*'Ilm al-'Arūḍ*: 16 *Buḥūr*, 47 *Tafā'īl*, and 7,521 rhythmic signatures in **MySQL 8.0**).
+**FiboTri-Tachkil** is an open-source, neuro-symbolic Arabic diacritization (*Tachkīl*) corrector and phonological scaffolding platform designed for **Arabic-speaking dyslexic learners**. It combines deep sequence modeling (**`FiboTriTransformer200`** and **`FiboTriNet200`**) with the algebraic invariants of **Al-Khalīl's Fibonacci automaton** (A_Omega, **hard penalty $-10^4$** on the 49 forbidden transitions), **exact Forward-Backward CRF-NLL** transition learning (T_eff = T + A_Omega), a 5-rule inter-word ***Alif Sandhi*** transducer, a **Levenshtein + CRF differential diagnostic engine**, **neural Arabic TTS** (`edge-tts` + offline fallback), and direct coupling with **Metarabia** (*'Ilm al-'Arūḍ*: 16 *Buḥūr*, 47 *Tafā'īl*, and 7,521 rhythmic signatures in **MySQL 8.0**).
 
 
 ## 1. Key Innovations
