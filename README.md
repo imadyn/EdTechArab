@@ -27,7 +27,7 @@
 - **Dual Neuro-Symbolic Backbones + Metarab Coupling**:
   - **`FiboTriTransformer200`** (*10,565,536 params* in 12 layers; *5,826,976* in 6 layers; *2,180,384* in 4-layer Pre-LN CPU variant): `MultiScaleSyllabicCNN1D` ($k=3, 5$) front-end + `TransformerEncoder` + $\pi$-Gated dual head ($B \to M$) + `FibonacciConstrainedCRF`.
   - **`FiboTriNet200`** (*4,326,816 params*): Multi-scale 1D-CNN ($k=3, 5, 7$) + 2-layer BiLSTM (512D) + $\pi$-Gated dual head + `FibonacciConstrainedCRF` with exact **CRF-NLL** (`negative_log_likelihood`) learning `crf.transitions` under $A_\Omega$ (CPU-trainable PoC).
-  - **Metarab ('Ilm al-'Arūḍ)**: Exact surjective projection $\pi(Y_{\text{tri}}) \equiv \text{valeur\_rhythm}$ connecting vocalization directly to the 16 classical meters (*Buḥūr*), 47 feet (*Tafā'īl*), and 7,521 combinations stored in MySQL 8.0 (`metarab`).
+  - **Metarabia ('Ilm al-'Arūḍ)**: Exact surjective projection $\pi(Y_{\text{tri}}) \equiv \text{valeur\_rhythm}$ connecting vocalization directly to the 16 classical meters (*Buḥūr*), 47 feet (*Tafā'īl*), and 7,521 combinations stored in MySQL 8.0 (`metarab`).
 
 ---
 
