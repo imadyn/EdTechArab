@@ -273,13 +273,4 @@ curl -sSL -o data/tashkeela/test.txt  https://raw.githubusercontent.com/AliOsm/a
 
 ---
 
-## 7. Citation
 
-```bibtex
-@misc{benkoudad2026fibotridyslexia,
-  title  = {A Neural Diacritization Corrector and Phonological Assistance System for Arabic Dyslexic Learners: A Neuro-Symbolic Approach Based on FiboTri-Tachkil},
-  author = {Benkoudad, Imad Eddine},
-  year   = {2026},
-  note   = {\'Ecole des Hautes \'Etudes d'Ing\'enierie et de Management (EHEIM), Oujda, Morocco}
-}
-```
