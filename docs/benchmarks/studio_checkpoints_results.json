@@ -10,7 +10,7 @@
     "total_tokens": 10726,
     "total_words": 2660,
     "decoder": "Viterbi-CRF A_Omega with learned crf.transitions (hard penalty -10000 on 49 forbidden transitions)",
-    "evaluated_at": "2026-12-27T15:07:36.242067Z"
+    "evaluated_at": "2026-12-27T22:32:33.373876Z"
   },
   "models": {
     "FiboTriNet200": {
@@ -20,19 +20,19 @@
       "init_kwargs": {},
       "train_segments": 27019,
       "val_segments": 1334,
-      "epochs": 6,
-      "val_der_pct": 3.78,
-      "val_wer_pct": 11.1,
+      "epochs": 2,
+      "val_der_pct": 3.7,
+      "val_wer_pct": 10.75,
       "val_pvr_pct": 0.0,
       "crf_nll_trained": true,
-      "test_der_with_case_pct": 3.78,
-      "test_der_without_case_pct": 3.05,
-      "test_wer_with_case_pct": 11.02,
-      "test_wer_without_case_pct": 6.54,
+      "test_der_with_case_pct": 3.67,
+      "test_der_without_case_pct": 2.94,
+      "test_wer_with_case_pct": 10.56,
+      "test_wer_without_case_pct": 6.32,
       "test_pvr_pct": 0.0,
-      "test_latency_ms_per_seg": 30.7,
-      "train_sec": 63903.3,
-      "trained_at": "2026-12-27T15:07:36.242067Z"
+      "test_latency_ms_per_seg": 42.3,
+      "train_sec": 25951.9,
+      "trained_at": "2026-12-27T22:32:33.373876Z"
     },
     "FiboTriTransformer200": {
       "architecture": "FiboTriTransformer200",
