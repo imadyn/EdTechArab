@@ -146,10 +146,14 @@ class TestFiboTriMetarabMySQLHybrid(unittest.TestCase):
 
         status = get_mysql_database_status()
         self.assertIn("MySQL 8.0", status["engine"])
-        self.assertEqual(status["mysql_config"]["host"], "127.0.0.1")
-        self.assertEqual(status["mysql_config"]["port"], 3306)
-        self.assertEqual(status["mysql_config"]["user"], "metarabuser")
-        self.assertEqual(status["mysql_config"]["database"], "metarab")
+        expected_host = os.environ.get("MYSQL_HOST", "127.0.0.1")
+        expected_port = int(os.environ.get("MYSQL_PORT", "3306"))
+        expected_user = os.environ.get("MYSQL_USER", "metarabuser")
+        expected_db = os.environ.get("MYSQL_DATABASE", "metarab")
+        self.assertEqual(status["mysql_config"]["host"], expected_host)
+        self.assertEqual(status["mysql_config"]["port"], expected_port)
+        self.assertEqual(status["mysql_config"]["user"], expected_user)
+        self.assertEqual(status["mysql_config"]["database"], expected_db)
         self.assertEqual(status["mysql_config"]["charset"], "utf8mb4")
         self.assertEqual(status["mysql_config"]["collation"], "utf8mb4_bin")
         self.assertEqual(
@@ -459,7 +463,13 @@ class TestFiboTriMetarabMySQLHybrid(unittest.TestCase):
         self.assertEqual(tr_data["final_pvr_rate"], 0.0)
         self.assertIn("metarab_db_coupling", tr_data)
         coupling = tr_data["metarab_db_coupling"]
-        self.assertEqual(coupling["mysql_connection_uri"], "metarabuser@127.0.0.1:3306/metarab")
+        expected_uri = (
+            f"{os.environ.get('MYSQL_USER', 'metarabuser')}@"
+            f"{os.environ.get('MYSQL_HOST', '127.0.0.1')}:"
+            f"{int(os.environ.get('MYSQL_PORT', '3306'))}/"
+            f"{os.environ.get('MYSQL_DATABASE', 'metarab')}"
+        )
+        self.assertEqual(coupling["mysql_connection_uri"], expected_uri)
         self.assertGreaterEqual(coupling["training_samples_loaded"], 20)
         self.assertGreaterEqual(coupling["bayt_scansion_logs_loaded"], 4)
         self.assertEqual(coupling["metarab_prosodic_tables"]["ref_bahr_rows"], 93)

@@ -28,6 +28,7 @@ data/*.sqlite*
 # Environment & local secrets
 .env
 .env.*
+!.env.example
 
 # OS / Editor / Office lock files
 .DS_Store

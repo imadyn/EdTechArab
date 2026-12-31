@@ -71,6 +71,34 @@ Open **`http://127.0.0.1:8000`**. The top-level navigation is streamlined into *
   - `fibotrinet200_poc.pt.resume.pt` & `fibotritransformer200_poc.pt.resume.pt`: Full training state snapshots (model + optimizer/scheduler states) reserved exclusively for **retraining / resuming training** (`python scripts/train_studio_checkpoints.py --resume`); not loaded at inference time.
   - `fibotrinet200_pre_crf_nll.pt`: Reference pre-CRF-NLL checkpoint backup for ablation / fine-tuning (`--init-from-checkpoint`).
 
+### 2.4 MySQL 8.0 Installation with Docker (Optional — Recommended for Persistence)
+
+The repository includes a ready-to-use `docker-compose.yml` for **MySQL 8.0** configured with `utf8mb4` / `utf8mb4_bin` (required for Arabic *Tachkīl* diacritics) and a persistent volume (`fibotri_mysql_data`):
+
+```bash
+# Start MySQL 8.0 in the background
+docker compose up -d mysql
+
+# Check container health
+docker compose ps
+```
+
+- **Automatic schema & seeding**: Running `python run_studio.py` automatically creates and seeds the live `metarab` schema via `backend/db/repository.py` (`init_db()`). You can also initialize it manually:
+  ```bash
+  python -c "from backend.db.repository import init_db; init_db()"
+  ```
+- **Custom configuration / port conflict**: Copy `.env.example` to `.env` to override credentials or port (e.g., set `MYSQL_PORT=3307` if port `3306` is already occupied locally by WAMP/XAMPP/MySQL):
+  ```bash
+  cp .env.example .env
+  ```
+  Remember to pass the same `MYSQL_PORT` environment variable to Python if changed from `3306`.
+- **Stop / reset**:
+  ```bash
+  docker compose down      # Stop container (keeps data volume)
+  docker compose down -v   # Stop container and delete data volume
+  ```
+- **Automatic fallback**: If Docker/MySQL is stopped or unreachable, `backend/db/repository.py` transparently falls back to the embedded SQLite mirror (`data/metarab_fibotri_mysql.db`).
+
 ---
 
 ## 3. Repository Structure
@@ -78,7 +106,9 @@ Open **`http://127.0.0.1:8000`**. The top-level navigation is streamlined into *
 ```text
 FiboTriTachkil/
 ├── run_studio.py                          # Standalone HTTP server & CLI demo
-├── requirements.txt                       # Core, PyTorch, NumPy, FastAPI, edge-tts dependencies
+├── requirements.txt                       # Core, PyTorch, NumPy, FastAPI, MySQL, edge-tts dependencies
+├── docker-compose.yml                     # Optional MySQL 8.0 Docker service (utf8mb4_bin)
+├── .env.example                           # Sample MySQL 8.0 environment variables
 ├── LICENSE                                # MIT License
 ├── .gitignore                             # Excludes datasets, caches & local DBs (tracks data/checkpoints/*.pt)
 ├── .gitattributes                         # Consistent LF line endings & binary handling
@@ -101,6 +131,10 @@ FiboTriTachkil/
 │       └── server.py                      # REST API (FastAPI + stdlib HTTP fallback)
 ├── database/
 │   └── schema_mysql_hybrid.sql            # Unified MySQL 8.0 schema (InnoDB / utf8mb4_bin)
+├── docker/
+│   └── mysql/
+│       └── init/
+│           └── 01_init_metarab.sql        # Docker init script ensuring utf8mb4 / utf8mb4_bin
 ├── data/
 │   └── checkpoints/                       # Tracked PyTorch checkpoints (standard Git)
 │       ├── fibotrinet200_poc.pt           # Active inference checkpoint (FiboTriNet200 + CRF-NLL)

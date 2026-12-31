@@ -67,6 +67,34 @@ Ouvrez **`http://127.0.0.1:8000`**. La navigation principale est simplifiée en 
   - `fibotrinet200_poc.pt.resume.pt` et `fibotritransformer200_poc.pt.resume.pt` : sauvegardes complètes de l'état d'entraînement (poids du modèle + état de l'optimiseur et du scheduler), dédiées exclusivement au **réentraînement / à la reprise d'entraînement** (`python scripts/train_studio_checkpoints.py --resume`) ; ils ne sont pas chargés pour l'inférence.
   - `fibotrinet200_pre_crf_nll.pt` : sauvegarde de référence pré-CRF-NLL destinée aux comparaisons / affinages (`--init-from-checkpoint`).
 
+### Installation de MySQL 8.0 avec Docker (Optionnel — Recommandé pour la persistance)
+
+Le dépôt inclut un fichier `docker-compose.yml` prêt à l'emploi pour **MySQL 8.0** configuré en `utf8mb4` / `utf8mb4_bin` (indispensable aux diacritiques arabes *Tachkīl*) avec un volume persistant (`fibotri_mysql_data`) :
+
+```powershell
+# Démarrer MySQL 8.0 en arrière-plan
+docker compose up -d mysql
+
+# Vérifier l'état de santé du conteneur
+docker compose ps
+```
+
+- **Initialisation automatique du schéma** : au premier lancement de `python run_studio.py`, `backend/db/repository.py` (`init_db()`) crée et peuple automatiquement le schéma `metarab`. Initialisation manuelle possible :
+  ```powershell
+  python -c "from backend.db.repository import init_db; init_db()"
+  ```
+- **Personnalisation / conflit de port** : copiez `.env.example` vers `.env` pour modifier les identifiants ou le port (ex. `MYSQL_PORT=3307` si le port `3306` est déjà utilisé localement par WAMP/XAMPP/MySQL) :
+  ```powershell
+  Copy-Item .env.example .env
+  ```
+  Pensez à exporter la même variable d'environnement `MYSQL_PORT` pour Python si vous utilisez un autre port que `3306`.
+- **Arrêt / réinitialisation** :
+  ```powershell
+  docker compose down      # Arrête le conteneur (conserve le volume de données)
+  docker compose down -v   # Arrête le conteneur et supprime le volume de données
+  ```
+- **Repli automatique** : si Docker/MySQL est arrêté ou inaccessible, `backend/db/repository.py` bascule automatiquement vers le miroir local embarqué SQLite (`data/metarab_fibotri_mysql.db`).
+
 ---
 
 ## 3. Structure du Dépôt
@@ -78,6 +106,7 @@ Voir l'arborescence complète dans [`README.md`](README.md#3-repository-structur
 - `backend/core/benchmark.py` (comparaison SOTA vérifiée, chargement dynamique JSON & exports LaTeX/CSV),
 - `scripts/train_studio_checkpoints.py` (entraînement/activation des checkpoints PyTorch locaux `*.pt`, option `--use-crf-nll`),
 - `data/checkpoints/` (checkpoints suivis en Git standard : `fibotrinet200_poc.pt` et `fibotritransformer200_poc.pt` pour l'inférence active ; `*.resume.pt` réservés au **réentraînement / reprise** via `--resume` ; `fibotrinet200_pre_crf_nll.pt` comme sauvegarde de référence pré-CRF-NLL),
+- `docker-compose.yml`, `.env.example` et `docker/mysql/init/01_init_metarab.sql` (installation optionnelle de MySQL 8.0 sous Docker en `utf8mb4_bin`),
 - `scripts/profile_runtime_latency.py`, `scripts/train_poc_ablation.py`, `scripts/run_dys_tashkeel_benchmark.py`,
 - `docs/FiboTri_Tachkil_Dyslexia_LNNS_EN_CRF_NLL.docx` (manuscrit Springer LNNS mis à jour avec CRF-NLL et tableaux DER/WER),
 - `docs/figures/Fig2_FiboTri_Tachkil_4Tier_Architecture.{png,svg}` (figure d'architecture logicielle 4-tiers 300 DPI + source vectorielle SVG),
