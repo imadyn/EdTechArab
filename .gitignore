@@ -12,15 +12,15 @@ venv/
 data/tashkeela/
 data/hf_arabic_text_diacritization/
 data/cache/
-data/checkpoints/
 data/uploads/
 data/tts_cache/
 data/tts_models/
 data/*.db
 data/*.sqlite*
 
-# Trained checkpoints
+# Trained checkpoints (track data/checkpoints/*.pt)
 *.pt
+!data/checkpoints/*.pt
 *.pth
 *.ckpt
 *.onnx
