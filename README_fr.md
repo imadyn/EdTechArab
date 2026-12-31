@@ -37,14 +37,16 @@
 
 ```powershell
 pip install -r requirements.txt
-# Optionnel : entraîner & activer les checkpoints PyTorch locaux dans data/checkpoints/
-# (fibotrinet200_poc.pt et fibotritransformer200_poc.pt)
-python scripts/train_studio_checkpoints.py
+
+# Les checkpoints pré-entraînés sont déjà inclus dans data/checkpoints/
+# (fibotrinet200_poc.pt et fibotritransformer200_poc.pt) — lancement direct :
+python run_studio.py --host 127.0.0.1 --port 8000
+
+# Optionnel : réentraîner ou reprendre l'entraînement depuis les snapshots *.resume.pt
+python scripts/train_studio_checkpoints.py --resume
 
 # Optionnel : affinage CRF-NLL exact des poids crf.transitions
 python scripts/train_studio_checkpoints.py --arch FiboTriNet200 --use-crf-nll --init-from-checkpoint data/checkpoints/fibotrinet200_poc.pt --epochs 2 --lr 3e-4 --lr-crf 5e-3
-
-python run_studio.py --host 127.0.0.1 --port 8000
 ```
 
 Ouvrez **`http://127.0.0.1:8000`**. La navigation principale est simplifiée en **2 onglets** :
@@ -56,6 +58,15 @@ Ouvrez **`http://127.0.0.1:8000`**. La navigation principale est simplifiée en 
    - **4. Entraînement Neuro-Symbolique**.
    - **5. Benchmark & Export** : SOTA publié vérifié vs. ablation PoC mesurée, *Dys-Tashkeel Benchmark*, profilage runtime, réduction combinatoire & exports **`LaTeX` / `CSV`**.
 
+### Mode d'Exécution Neural, Méthode de Secours & Checkpoints (`data/checkpoints/`)
+
+- **Exécution principale par modèle neuronal (`pytorch_active`)** : par défaut, l'application fonctionne avec les checkpoints PyTorch pré-entraînés présents dans `data/checkpoints/` (`fibotrinet200_poc.pt` pour `FiboTriNet200` et `fibotritransformer200_poc.pt` pour `FiboTriTransformer200`), couplés au décodage contraint Viterbi-CRF ($\mathbf{T} + A_\Omega$, `PVR = 0,00 %`).
+- **Méthode de secours automatique (`heuristic_fallback`)** : en cas d'absence de checkpoints `.pt` dans `data/checkpoints/` (ou si PyTorch n'est pas disponible), l'application bascule automatiquement vers une méthode de secours symbolique/morpho-syntaxique (`_infer_morphosyntactic_priors` + 5 règles *Alif Sandhi* + automate Viterbi-CRF $A_\Omega$), tout en conservant la garantie `PVR = 0,00 %`.
+- **Rôle des fichiers dans `data/checkpoints/`** :
+  - `fibotrinet200_poc.pt` et `fibotritransformer200_poc.pt` : checkpoints d'inférence actifs chargés automatiquement au lancement de l'application.
+  - `fibotrinet200_poc.pt.resume.pt` et `fibotritransformer200_poc.pt.resume.pt` : sauvegardes complètes de l'état d'entraînement (poids du modèle + état de l'optimiseur et du scheduler), dédiées exclusivement au **réentraînement / à la reprise d'entraînement** (`python scripts/train_studio_checkpoints.py --resume`) ; ils ne sont pas chargés pour l'inférence.
+  - `fibotrinet200_pre_crf_nll.pt` : sauvegarde de référence pré-CRF-NLL destinée aux comparaisons / affinages (`--init-from-checkpoint`).
+
 ---
 
 ## 3. Structure du Dépôt
@@ -66,6 +77,7 @@ Voir l'arborescence complète dans [`README.md`](README.md#3-repository-structur
 - `backend/core/live_trainer.py` (moteur d'entraînement manuel PyTorch CPU temps réel : MySQL, *Tashkeela*, import `.txt`, option `--use-crf-nll`),
 - `backend/core/benchmark.py` (comparaison SOTA vérifiée, chargement dynamique JSON & exports LaTeX/CSV),
 - `scripts/train_studio_checkpoints.py` (entraînement/activation des checkpoints PyTorch locaux `*.pt`, option `--use-crf-nll`),
+- `data/checkpoints/` (checkpoints suivis en Git standard : `fibotrinet200_poc.pt` et `fibotritransformer200_poc.pt` pour l'inférence active ; `*.resume.pt` réservés au **réentraînement / reprise** via `--resume` ; `fibotrinet200_pre_crf_nll.pt` comme sauvegarde de référence pré-CRF-NLL),
 - `scripts/profile_runtime_latency.py`, `scripts/train_poc_ablation.py`, `scripts/run_dys_tashkeel_benchmark.py`,
 - `docs/FiboTri_Tachkil_Dyslexia_LNNS_EN_CRF_NLL.docx` (manuscrit Springer LNNS mis à jour avec CRF-NLL et tableaux DER/WER),
 - `docs/figures/Fig2_FiboTri_Tachkil_4Tier_Architecture.{png,svg}` (figure d'architecture logicielle 4-tiers 300 DPI + source vectorielle SVG),

@@ -43,14 +43,15 @@ pip install -r requirements.txt
 
 ### 2.2 Run the Hybrid Web Studio (Home Page + Laboratory Hub — FR / EN / AR)
 ```bash
-# Optional: train & activate live PyTorch checkpoints in data/checkpoints/
-# (fibotrinet200_poc.pt and fibotritransformer200_poc.pt)
-python scripts/train_studio_checkpoints.py
+# Pretrained checkpoints are already included in data/checkpoints/
+# (fibotrinet200_poc.pt and fibotritransformer200_poc.pt) — run immediately:
+python run_studio.py --host 127.0.0.1 --port 8000
+
+# Optional: retrain or resume training using the *.resume.pt snapshots
+python scripts/train_studio_checkpoints.py --resume
 
 # Optional: exact CRF-NLL fine-tuning of crf.transitions
 python scripts/train_studio_checkpoints.py --arch FiboTriNet200 --use-crf-nll --init-from-checkpoint data/checkpoints/fibotrinet200_poc.pt --epochs 2 --lr 3e-4 --lr-crf 5e-3
-
-python run_studio.py --host 127.0.0.1 --port 8000
 ```
 Open **`http://127.0.0.1:8000`**. The top-level navigation is streamlined into **2 main entries**:
 1. **Dyslexia Corrector: Differential Diagnosis & Scaffolding** *(Default Home Page)*: differential diagnosis, accessibility toolbar (font size `A/A+/A++`, Dyslexia+ word spacing, warm cream anti-glare theme), live `FiboTriTransformer200` / `FiboTriNet200` selector, direct bridge to the Modal Lab & Metarab, 3 adaptive modes & Arabic TTS.
@@ -61,6 +62,15 @@ Open **`http://127.0.0.1:8000`**. The top-level navigation is streamlined into *
    - **4. Neuro-Symbolic Training Console**: composite loss hyperparameters ($\alpha, \beta, \gamma, \delta$) & architecture selector.
    - **5. Benchmark & Export**: verified published SOTA vs. measured PoC ablation, *Dys-Tashkeel Benchmark*, runtime profiling, state-space reduction ($R_n, u_n, T_n$ vs $13^n$) & LaTeX / CSV export.
 
+### 2.3 Neural Execution Mode, Automatic Fallback & Checkpoints (`data/checkpoints/`)
+
+- **Primary Neural Mode (`pytorch_active`)**: By default, the application runs using the pretrained PyTorch neural models in `data/checkpoints/` (`fibotrinet200_poc.pt` for `FiboTriNet200` and `fibotritransformer200_poc.pt` for `FiboTriTransformer200`) combined with constrained Viterbi-CRF decoding ($\mathbf{T} + A_\Omega$, `PVR = 0.00%`).
+- **Automatic Fallback Mode (`heuristic_fallback`)**: If checkpoints are absent from `data/checkpoints/` (or PyTorch is unavailable), the application automatically switches to a symbolic/morpho-syntactic fallback method (`_infer_morphosyntactic_priors` + 5-rule *Alif Sandhi* + Fibonacci Viterbi-CRF $A_\Omega$), preserving `PVR = 0.00%`.
+- **Role of files in `data/checkpoints/`**:
+  - `fibotrinet200_poc.pt` & `fibotritransformer200_poc.pt`: Active pretrained neural checkpoints loaded automatically for runtime inference.
+  - `fibotrinet200_poc.pt.resume.pt` & `fibotritransformer200_poc.pt.resume.pt`: Full training state snapshots (model + optimizer/scheduler states) reserved exclusively for **retraining / resuming training** (`python scripts/train_studio_checkpoints.py --resume`); not loaded at inference time.
+  - `fibotrinet200_pre_crf_nll.pt`: Reference pre-CRF-NLL checkpoint backup for ablation / fine-tuning (`--init-from-checkpoint`).
+
 ---
 
 ## 3. Repository Structure
@@ -68,9 +78,9 @@ Open **`http://127.0.0.1:8000`**. The top-level navigation is streamlined into *
 ```text
 FiboTriTachkil/
 ├── run_studio.py                          # Standalone HTTP server & CLI demo
-├── requirements.txt                       # Core, PyTorch, FastAPI, edge-tts dependencies
+├── requirements.txt                       # Core, PyTorch, NumPy, FastAPI, edge-tts dependencies
 ├── LICENSE                                # MIT License
-├── .gitignore                             # Excludes datasets, caches, local DBs & checkpoints
+├── .gitignore                             # Excludes datasets, caches & local DBs (tracks data/checkpoints/*.pt)
 ├── .gitattributes                         # Consistent LF line endings & binary handling
 ├── README.md                              # English documentation (aligned with paper Section 4)
 ├── README_fr.md                           # French documentation
@@ -91,6 +101,13 @@ FiboTriTachkil/
 │       └── server.py                      # REST API (FastAPI + stdlib HTTP fallback)
 ├── database/
 │   └── schema_mysql_hybrid.sql            # Unified MySQL 8.0 schema (InnoDB / utf8mb4_bin)
+├── data/
+│   └── checkpoints/                       # Tracked PyTorch checkpoints (standard Git)
+│       ├── fibotrinet200_poc.pt           # Active inference checkpoint (FiboTriNet200 + CRF-NLL)
+│       ├── fibotrinet200_poc.pt.resume.pt # Full training state snapshot for retraining (--resume)
+│       ├── fibotrinet200_pre_crf_nll.pt   # Reference pre-CRF-NLL backup (--init-from-checkpoint)
+│       ├── fibotritransformer200_poc.pt   # Active inference checkpoint (FiboTriTransformer200 4L Pre-LN)
+│       └── fibotritransformer200_poc.pt.resume.pt # Full training state snapshot for retraining (--resume)
 ├── frontend/
 │   ├── index.html                         # FR/EN/AR studio (Home: Dyslexia Corrector + Lab hub)
 │   └── images/                            # Metarab logos & emblems
