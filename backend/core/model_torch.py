@@ -33,13 +33,15 @@ from backend.core.algebra import (
 )
 from backend.core.i18n import normalize_lang
 
+TORCH_IMPORT_ERROR: Optional[str] = None
 try:
     import torch
     import torch.nn as nn
     import torch.nn.functional as F
     TORCH_AVAILABLE = True
-except ImportError:
+except Exception as exc:
     TORCH_AVAILABLE = False
+    TORCH_IMPORT_ERROR = f"{type(exc).__name__}: {exc}"
 
 
 ENDS_WITH_ZERO_STATES = [1, 5, 6, 7, 11, 12, 13]
@@ -1237,7 +1239,7 @@ def get_model_architecture_spec(
     }
 
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECKPOINTS_DIR = os.path.join(PROJECT_ROOT, "data", "checkpoints")
 CHECKPOINT_FILENAMES: Dict[str, str] = {
     "FiboTriTransformer200": "fibotritransformer200_poc.pt",
@@ -1340,6 +1342,7 @@ def get_neural_engines_status() -> Dict[str, Any]:
     return {
         "torch_available": TORCH_AVAILABLE,
         "torch_version": torch.__version__ if TORCH_AVAILABLE else None,
+        "torch_import_error": TORCH_IMPORT_ERROR,
         "checkpoints_dir": CHECKPOINTS_DIR,
         "any_checkpoint_active": any_active,
         "engines": engines,

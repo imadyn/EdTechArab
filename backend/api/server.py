@@ -9,6 +9,7 @@ reliés à la base de données MySQL 8.0 (`metarab` / `schema_mysql_hybrid.sql`)
 from __future__ import annotations
 import json
 import os
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Dict, List, Optional, Tuple, Union
 from urllib.parse import parse_qs, urlparse
@@ -591,6 +592,7 @@ try:
     @app.on_event("startup")
     def _on_startup() -> None:
         init_db()
+        get_neural_engines_status()
 
     @app.get("/", response_class=HTMLResponse)
     def serve_index() -> str:
@@ -1025,8 +1027,50 @@ class ReusableThreadingHTTPServer(ThreadingHTTPServer):
     allow_reuse_address = True
 
 
+def _format_neural_startup_lines(neural: Dict[str, Any]) -> List[str]:
+    """Formate l'état PyTorch / checkpoints pour l'affichage explicite au démarrage."""
+    lines: List[str] = []
+    if neural.get("torch_available"):
+        lines.append(f"  PyTorch       : ACTIF (v{neural.get('torch_version')}) — Python: {sys.executable}")
+    else:
+        err = neural.get("torch_import_error") or "ImportError"
+        lines.append(f"  PyTorch       : INDISPONIBLE ({err}) — Python: {sys.executable}")
+
+    if neural.get("any_checkpoint_active"):
+        lines.append("  Moteur IA     : MODE NEURONAL ACTIF (pytorch_checkpoint)")
+    else:
+        lines.append("  Moteur IA     : MÉTHODE DE SECOURS (heuristic_fallback)")
+
+    engines = neural.get("engines") or {}
+    for arch_id in ("FiboTriNet200", "FiboTriTransformer200"):
+        eng = engines.get(arch_id) or {}
+        if eng.get("inference_mode") == "pytorch_checkpoint":
+            params_m = float(eng.get("parameters") or 0) / 1e6
+            der = eng.get("val_der_pct")
+            wer = eng.get("val_wer_pct")
+            der_txt = f"{float(der):.2f}%" if der is not None else "N/A"
+            wer_txt = f"{float(wer):.2f}%" if wer is not None else "N/A"
+            lines.append(
+                f"    [OK] {arch_id} -> {eng.get('checkpoint_file')} "
+                f"({params_m:.2f}M params, DER={der_txt}, WER={wer_txt})"
+            )
+        else:
+            if not neural.get("torch_available"):
+                reason = "PyTorch indisponible"
+            elif not eng.get("checkpoint_exists"):
+                reason = f"checkpoint absent ({eng.get('checkpoint_path')})"
+            elif eng.get("load_error"):
+                reason = f"erreur de chargement ({eng['load_error']})"
+            else:
+                reason = "non chargé"
+            lines.append(f"    [FALLBACK] {arch_id} -> {reason}")
+    return lines
+
+
 def run_standalone_server(host: str = "127.0.0.1", port: int = 8000) -> None:
     init_db()
+    neural = get_neural_engines_status()
+    db_status = get_mysql_database_status()
     server = ReusableThreadingHTTPServer((host, port), FiboTriStudioHTTPHandler)
     print(f"======================================================================")
     print(f"  Metarab × FiboTri-Tachkil Hybrid Studio (MySQL 8.0 — FR/EN/AR)")
@@ -1034,6 +1078,9 @@ def run_standalone_server(host: str = "127.0.0.1", port: int = 8000) -> None:
     print(f"  API FiboTri   : http://{host}:{port}/api/v1/vocalize")
     print(f"  API Metarab   : http://{host}:{port}/api/v1/metarab/analyse-bayt")
     print(f"  Borne stricte : N_max = {MAX_LETTERS} lettres arabes par séquence")
+    print(f"  Base MySQL    : {db_status.get('engine', 'N/A')}")
+    for line in _format_neural_startup_lines(neural):
+        print(line)
     print(f"======================================================================")
     try:
         server.serve_forever()
