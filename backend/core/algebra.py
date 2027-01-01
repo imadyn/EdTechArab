@@ -1036,3 +1036,124 @@ def reconstruct_vocalized_text(tokens: List[LetterToken]) -> str:
                 out.append(ch)
 
     return "".join(out)
+
+
+# ============================================================================
+# 7. RESTAURATION SÛRE DES HAMZAS NON AMBIGUËS (ENTRÉES CLAVIER MSA / SCOLAIRE)
+# ============================================================================
+
+UNAMBIGUOUS_HAMZA_RESTORE_MAP: Dict[str, str] = {
+    "الى": "إلى",
+    "انا": "أنا",
+    "انت": "أنت",
+    "انتم": "أنتم",
+    "انتما": "أنتما",
+    "انتن": "أنتن",
+    "اذا": "إذا",
+    "اين": "أين",
+    "ايضا": "أيضا",
+    "اكل": "أكل",
+    "اكلت": "أكلت",
+    "ياكل": "يأكل",
+    "تاكل": "تأكل",
+    "اخذ": "أخذ",
+    "اخذت": "أخذت",
+    "ياخذ": "يأخذ",
+    "احب": "أحب",
+    "احبت": "أحبت",
+    "امي": "أمي",
+    "ابي": "أبي",
+    "اخي": "أخي",
+    "اختي": "أختي",
+    "اسرة": "أسرة",
+    "اسرتي": "أسرتي",
+    "استاذ": "أستاذ",
+    "استاذة": "أستاذة",
+    "احمد": "أحمد",
+    "اسامة": "أسامة",
+    "امير": "أمير",
+    "اميرة": "أميرة",
+    "انسان": "إنسان",
+    "اسلام": "إسلام",
+    "ايمان": "إيمان",
+    "اريد": "أريد",
+    "اعرف": "أعرف",
+    "اتعلم": "أتعلم",
+    "اقول": "أقول",
+    "اطفال": "أطفال",
+    "الوان": "ألوان",
+    "اشجار": "أشجار",
+    "ازهار": "أزهار",
+    "اصدقاء": "أصدقاء",
+    "اوراق": "أوراق",
+    "اقلام": "أقلام",
+    "ابواب": "أبواب",
+    "ايام": "أيام",
+    "اوقات": "أوقات",
+    "اخبار": "أخبار",
+    "افكار": "أفكار",
+    "اعمال": "أعمال",
+    "امام": "أمام",
+    "اكثر": "أكثر",
+    "اكبر": "أكبر",
+    "اصغر": "أصغر",
+    "اجمل": "أجمل",
+    "احسن": "أحسن",
+    "افضل": "أفضل",
+    "اول": "أول",
+    "اخرى": "أخرى",
+    "احد": "أحد",
+    "احدى": "إحدى",
+    "اربع": "أربع",
+    "اربعة": "أربعة",
+    "الاول": "الأول",
+    "الاطفال": "الأطفال",
+    "الاشجار": "الأشجار",
+    "الازهار": "الأزهار",
+    "الاصدقاء": "الأصدقاء",
+    "الايام": "الأيام",
+    "الاقلام": "الأقلام",
+    "الابواب": "الأبواب",
+    "الاسرة": "الأسرة",
+    "الاستاذ": "الأستاذ",
+    "الانسان": "الإنسان",
+    "الاسلام": "الإسلام",
+    "الايقاع": "الإيقاع",
+    "الايقاعية": "الإيقاعية",
+    "الاقطاب": "الأقطاب",
+}
+
+
+def restore_unambiguous_hamzas(text: str) -> str:
+    """
+    Restaure les Hamzas (أ/إ) sur les mots arabes fréquents strictement non ambigus
+    souvent saisis sans Hamza au clavier (ex. « اكل » -> « أكل », « الى » -> « إلى »).
+    Ne touche JAMAIS aux tokens portant déjà un diacritique ni aux mots ambigus
+    (ex. « ان », « ابن », « اسم », « اكتب »). Préserve strictement la longueur caractère par caractère.
+    """
+    if not text:
+        return text
+
+    parts = re.split(r"(\s+)", str(text))
+    restored_parts: List[str] = []
+    for part in parts:
+        if not part or part.isspace() or any(ch in ALL_DIACRITICS for ch in part):
+            restored_parts.append(part)
+            continue
+
+        # Conserver la ponctuation éventuelle en début/fin de token
+        m = re.match(r"^([^\u0621-\u064A]*)([\u0621-\u064A]+)([^\u0621-\u064A]*)$", part)
+        if not m:
+            restored_parts.append(part)
+            continue
+
+        prefix_punct, core, suffix_punct = m.groups()
+        if core in UNAMBIGUOUS_HAMZA_RESTORE_MAP:
+            restored_core = UNAMBIGUOUS_HAMZA_RESTORE_MAP[core]
+        elif len(core) >= 4 and core[0] in ("و", "ف") and core[1:] in UNAMBIGUOUS_HAMZA_RESTORE_MAP:
+            restored_core = core[0] + UNAMBIGUOUS_HAMZA_RESTORE_MAP[core[1:]]
+        else:
+            restored_core = core
+        restored_parts.append(f"{prefix_punct}{restored_core}{suffix_punct}")
+
+    return "".join(restored_parts)

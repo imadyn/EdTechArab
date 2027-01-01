@@ -30,6 +30,7 @@ from backend.core.algebra import (
     encode_text_to_tensors_200,
     pi_project_tripolar_to_binary,
     reconstruct_vocalized_text,
+    restore_unambiguous_hamzas,
     validate_with_fibonacci_automaton,
 )
 from backend.core.i18n import normalize_lang
@@ -1540,7 +1541,9 @@ def run_neuro_symbolic_vocalization(
     checkpoint_loaded = neural_model is not None
 
     if checkpoint_loaded:
-        sample = encode_text_to_tensors_200(text, apply_sandhi=apply_sandhi, lang=lang_norm)
+        inference_text = restore_unambiguous_hamzas(text)
+        sample = encode_text_to_tensors_200(inference_text, apply_sandhi=apply_sandhi, lang=lang_norm)
+        sample.raw_unvocalized_text = text
         tokens = sample.tokens
         preds_active, neural_confidence_mean = _run_pytorch_neural_inference(
             neural_model,

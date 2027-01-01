@@ -1338,6 +1338,35 @@ class TestFiboTriMetarabMySQLHybrid(unittest.TestCase):
         self.assertEqual(res_init["fibonacci_validation"]["pvr_rate"], 0.0)
         self.assertNotIn("اَلْ", res_init["vocalized_text"])
 
+    def test_hamza_restoration_and_msa_everyday_vocalization(self) -> None:
+        """
+        Vérifie la restauration sûre des Hamzas non ambiguës et la vocalisation
+        MSA quotidienne après fine-tuning Teacher-Anchor CRF-NLL de FiboTriNet200.
+        """
+        from backend.core.algebra import restore_unambiguous_hamzas
+
+        self.assertEqual(restore_unambiguous_hamzas("اكل الولد التفاحة"), "أكل الولد التفاحة")
+        self.assertEqual(restore_unambiguous_hamzas("ان ابن اسم"), "ان ابن اسم")
+        self.assertEqual(restore_unambiguous_hamzas("أُغَنِّي الشِّعْرَ"), "أُغَنِّي الشِّعْرَ")
+
+        def _norm_shadda(s: str) -> str:
+            return s.replace("\u064e\u0651", "\u0651\u064e").replace("\u064f\u0651", "\u0651\u064f").replace("\u0650\u0651", "\u0651\u0650")
+
+        r1 = run_neuro_symbolic_vocalization("اكل الولد التفاحة")
+        self.assertEqual(r1["model_architecture"], "FiboTriNet200")
+        self.assertEqual(r1["neural_inference_mode"], "pytorch_active")
+        self.assertEqual(r1["fibonacci_validation"]["pvr_rate"], 0.0)
+        self.assertNotIn("اَكُلِّ", r1["vocalized_text"])
+        self.assertEqual(_norm_shadda(r1["vocalized_text"]), _norm_shadda("أَكَلَ الْوَلَدُ التُّفَّاحَةَ"))
+
+        r2 = run_neuro_symbolic_vocalization("ذهب الولد الى المدرسة")
+        self.assertEqual(r2["fibonacci_validation"]["pvr_rate"], 0.0)
+        self.assertEqual(_norm_shadda(r2["vocalized_text"]), _norm_shadda("ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ"))
+
+        r3 = run_neuro_symbolic_vocalization("العلم نور يهدي العقول")
+        self.assertEqual(r3["fibonacci_validation"]["pvr_rate"], 0.0)
+        self.assertTrue(r3["vocalized_text"].startswith("الْعِلْمُ نُورٌ"))
+
 
 if __name__ == "__main__":
     unittest.main()
