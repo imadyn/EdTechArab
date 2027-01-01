@@ -22,6 +22,7 @@ from backend.core.algebra import (
     LONG_VOWEL_LETTERS,
     MAX_LETTERS,
     MOON_LETTERS,
+    SHADDA,
     SUN_LETTERS,
     TRIPOLAR_SPECS,
     LetterToken,
@@ -1258,7 +1259,7 @@ def load_neural_model(architecture: str) -> Tuple[Optional[Any], Dict[str, Any]]
     `FiboTriTransformer200` ou `FiboTriNet200`. Recharge automatiquement si
     le fichier `.pt` sur disque a été mis à jour.
     """
-    arch_id = "FiboTriNet200" if str(architecture or "").strip() == "FiboTriNet200" else "FiboTriTransformer200"
+    arch_id = "FiboTriTransformer200" if str(architecture or "").strip() == "FiboTriTransformer200" else "FiboTriNet200"
     ckpt_name = CHECKPOINT_FILENAMES[arch_id]
     ckpt_path = os.path.join(CHECKPOINTS_DIR, ckpt_name)
 
@@ -1355,7 +1356,7 @@ def get_crf_transitions_matrix(architecture: str = "FiboTriNet200") -> Dict[str,
     sur les 49 transitions interdites) pour un modèle PyTorch chargé, afin d'alimenter
     la heatmap interactive du Laboratoire FiboTri-Tachkil.
     """
-    arch_id = "FiboTriNet200" if str(architecture or "").strip() == "FiboTriNet200" else "FiboTriTransformer200"
+    arch_id = "FiboTriTransformer200" if str(architecture or "").strip() == "FiboTriTransformer200" else "FiboTriNet200"
     labels: List[Dict[str, Any]] = []
     for cid in range(15):
         sp = TRIPOLAR_SPECS[cid]
@@ -1477,6 +1478,23 @@ def _run_pytorch_neural_inference(
         return [], 0.0
 
     em_active = [[-1e4 if k == 0 else logits_list[i][k] for k in range(15)] for i in active_positions]
+    for t_idx, pos in enumerate(active_positions):
+        tok = toks[pos]
+        if tok.char == "إ":
+            for k in range(15):
+                if k not in (3, 6):
+                    em_active[t_idx][k] = -1e4
+        elif tok.char == "أ" and tok.pos_in_word == 0:
+            for k in range(15):
+                if k not in (2, 4, 5, 7):
+                    em_active[t_idx][k] = -1e4
+        elif tok.pos_in_word == 0 and tok.char != "ا":
+            for k in (1, 8, 9, 10, 11, 12, 13, 14):
+                em_active[t_idx][k] = -1e4
+        if tok.char == "ى" and tok.pos_in_word == tok.word_len - 1:
+            for k in range(15):
+                if k != 14:
+                    em_active[t_idx][k] = -1e4
     mean_conf = sum(max_probs[i] for i in active_positions) / len(active_positions)
 
     if use_fibo_crf:
@@ -1501,7 +1519,7 @@ def run_neuro_symbolic_vocalization(
     use_fibo_crf: bool = True,
     apply_sandhi: bool = True,
     lang: str = "fr",
-    architecture: str = "FiboTriTransformer200",
+    architecture: str = "FiboTriNet200",
     cnn_kernels: Tuple[int, ...] = (3, 5),
     num_transformer_layers: int = 12,
     force_neural: bool = False,
@@ -1521,12 +1539,6 @@ def run_neuro_symbolic_vocalization(
     neural_confidence_mean: Optional[float] = None
     checkpoint_loaded = neural_model is not None
 
-    # Repérer les mots non vocalisés dans l'entrée brute
-    raw_words = [w for w in str(text or "").strip().split(" ") if w]
-    word_has_diacritics = [any(ch in ALL_DIACRITICS for ch in w) for w in raw_words]
-    any_unvocalized_word = (len(word_has_diacritics) > 0 and not all(word_has_diacritics))
-    all_unvocalized = (len(word_has_diacritics) > 0 and not any(word_has_diacritics))
-
     if checkpoint_loaded:
         sample = encode_text_to_tensors_200(text, apply_sandhi=apply_sandhi, lang=lang_norm)
         tokens = sample.tokens
@@ -1537,21 +1549,38 @@ def run_neuro_symbolic_vocalization(
             tokens,
             use_fibo_crf=use_fibo_crf,
         )
-        if force_neural or all_unvocalized or any_unvocalized_word:
-            # Appliquer les prédictions neurales à tous les mots (si force/nu) ou aux mots nus
+
+        # Repérer les mots totalement nus ET les lettres individuelles sans voyelle explicite
+        # (ex. « العربيّة » ou « الصّباح » qui ne portent qu'une Shadda partielle).
+        word_has_any_diacritic: Dict[int, bool] = {}
+        for tok in tokens:
+            if tok.is_space or tok.char in ("<PAD>", "<SPC>"):
+                continue
+            wi = int(tok.word_index)
+            word_has_any_diacritic[wi] = word_has_any_diacritic.get(wi, False) or bool(tok.diacritics)
+        unvocalized_word_ids = {wi for wi, has_d in word_has_any_diacritic.items() if not has_d}
+
+        def _token_needs_neural(tok: LetterToken) -> bool:
+            if int(tok.word_index) in unvocalized_word_ids:
+                return True
+            is_def_alif = (tok.char == "ا" and tok.pos_in_word == 0 and tok.word_len >= 3)
+            return (not tok.diacritics or tok.diacritics == SHADDA) and tok.y_tri != 14 and not is_def_alif
+
+        any_needs_neural = any(
+            _token_needs_neural(tok)
+            for tok in tokens
+            if not tok.is_space and tok.char not in ("<PAD>", "<SPC>")
+        )
+
+        if force_neural or any_needs_neural:
+            # Appliquer les prédictions neurales à tous les tokens (si force) ou aux mots/lettres non vocalisés
             active_cursor = 0
             for tok in tokens:
                 if tok.is_space or tok.char in ("<PAD>", "<SPC>"):
                     continue
                 if active_cursor >= len(preds_active):
                     break
-                w_idx = int(tok.word_index)
-                apply_here = (
-                    force_neural
-                    or all_unvocalized
-                    or (0 <= w_idx < len(word_has_diacritics) and not word_has_diacritics[w_idx])
-                )
-                if apply_here:
+                if force_neural or _token_needs_neural(tok):
                     pred_y = preds_active[active_cursor]
                     tok.y_tri = pred_y
                     tok.y_bin = pi_project_tripolar_to_binary(pred_y)

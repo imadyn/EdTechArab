@@ -1307,6 +1307,37 @@ class TestFiboTriMetarabMySQLHybrid(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_neural_orthographic_constraints_and_partial_diacritics(self) -> None:
+        """
+        Vérifie :
+          1. L'architecture par défaut est désormais `FiboTriNet200` (meilleur checkpoint live) ;
+          2. Les contraintes orthographiques arabes empêchent `إْلَى` (Kasra sur `إ` -> `إِلَى`) ;
+          3. Les mots partiellement vocalisés (ex. Shadda seule dans `العربيّة` / `الصّباح`)
+             déclenchent l'inférence neurale lettre par lettre (`pytorch_active`) ;
+          4. L'article défini en début de phrase (`العلم نور`) s'affiche sans `اَ` parasite (`الْعِلْم`).
+        """
+        res_simple = run_neuro_symbolic_vocalization("ذهب الولد إلى المدرسة")
+        self.assertEqual(res_simple["model_architecture"], "FiboTriNet200")
+        self.assertEqual(res_simple["neural_inference_mode"], "pytorch_active")
+        self.assertEqual(res_simple["fibonacci_validation"]["pvr_rate"], 0.0)
+        self.assertIn("إِلَى", res_simple["vocalized_text"])
+        self.assertNotIn("إْلَى", res_simple["vocalized_text"])
+
+        res_part1 = run_neuro_symbolic_vocalization("أنا أحب اللغة العربيّة")
+        self.assertEqual(res_part1["neural_inference_mode"], "pytorch_active")
+        self.assertEqual(res_part1["fibonacci_validation"]["pvr_rate"], 0.0)
+        self.assertNotIn("الْعَرْبِيَّةْ", res_part1["vocalized_text"])
+
+        res_part2 = run_neuro_symbolic_vocalization("الشّمس تشرق في الصّباح")
+        self.assertEqual(res_part2["neural_inference_mode"], "pytorch_active")
+        self.assertEqual(res_part2["fibonacci_validation"]["pvr_rate"], 0.0)
+        self.assertNotIn("الصَّبْاح", res_part2["vocalized_text"])
+
+        res_init = run_neuro_symbolic_vocalization("العلم نور")
+        self.assertEqual(res_init["neural_inference_mode"], "pytorch_active")
+        self.assertEqual(res_init["fibonacci_validation"]["pvr_rate"], 0.0)
+        self.assertNotIn("اَلْ", res_init["vocalized_text"])
+
 
 if __name__ == "__main__":
     unittest.main()

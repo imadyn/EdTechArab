@@ -945,7 +945,7 @@
           <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
             <label for="diag-engine-select" style="font-size:0.75rem; color:#94a3b8; font-weight:700;">Moteur :</label>
             <select id="diag-engine-select" onchange="setNeuroArchitecture(this.value)" style="background:#090d16; color:#38bdf8; border:1px solid #38bdf8; border-radius:7px; padding:0.32rem 0.6rem; font-size:0.78rem; font-weight:700;">
-              <option value="FiboTriNet200" selected>FiboTriNet200 (Recommand&eacute; · CRF-NLL 4.33M · DER 4.78% · WER 13.95% · PVR 0.00%)</option>
+              <option value="FiboTriNet200" selected>FiboTriNet200 (Recommand&eacute; · CRF-NLL 4.33M · DER 3.67% · WER 10.56% · PVR 0.00%)</option>
               <option value="FiboTriTransformer200">FiboTriTransformer200 (4&times;Pre-LN · CRF-NLL 2.18M · DER 9.33% · WER 27.86% · PVR 0.00%)</option>
             </select>
             <span id="diag-active-engine-pill" class="badge-ok">FiboTriNet200 · PyTorch Actif</span>
@@ -956,7 +956,7 @@
           <div class="bridge-card" style="border-left:3px solid #38bdf8;">
             <strong style="color:#38bdf8;">Moteurs Neuro-Symboliques Principaux</strong>
             <div id="diag-arch-live-desc" style="color:#cbd5e1; margin-top:0.2rem;">
-              <code>FiboTriNet200</code> (4.33M · CRF-NLL · <strong>DER 4.78%</strong> [3.98% s. I'r&acirc;b] / <strong>WER 13.95%</strong> [8.91% s. I'r&acirc;b]) &amp; <code>FiboTriTransformer200</code> (4L Pre-LN · CRF-NLL · 2.18M · DER 9.33% [6.74%] / WER 27.86% [15.71%]) produisent l'oracle &agrave; double t&ecirc;te &pi;-Gated contraint par <code>A_&Omega;</code> (PVR = 0,00&nbsp;%).
+              <code>FiboTriNet200</code> (4.33M · CRF-NLL · <strong>DER 3.67%</strong> [2.94% s. I'r&acirc;b] / <strong>WER 10.56%</strong> [6.32% s. I'r&acirc;b]) &amp; <code>FiboTriTransformer200</code> (4L Pre-LN · CRF-NLL · 2.18M · DER 9.33% [6.74%] / WER 27.86% [15.71%]) produisent l'oracle &agrave; double t&ecirc;te &pi;-Gated contraint par <code>A_&Omega;</code> (PVR = 0,00&nbsp;%).
             </div>
             <div id="diag-live-models-summary" style="font-size:0.71rem; color:#94a3b8; margin-top:0.28rem; font-family:monospace;"></div>
           </div>
@@ -1101,7 +1101,7 @@
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; font-size:0.8rem; color:#cbd5e1;">
           <strong>Architecture active :</strong>
           <select id="lab-engine-select" onchange="setNeuroArchitecture(this.value)" style="background:#0f172a; color:#38bdf8; border:1px solid #38bdf8; border-radius:6px; padding:0.22rem 0.5rem; font-size:0.76rem; font-weight:700;">
-            <option value="FiboTriNet200" selected>FiboTriNet200 (4.33M · CRF-NLL · DER 4.78% · WER 13.95%)</option>
+            <option value="FiboTriNet200" selected>FiboTriNet200 (4.33M · CRF-NLL · DER 3.67% · WER 10.56%)</option>
             <option value="FiboTriTransformer200">FiboTriTransformer200 (4L Pre-LN · CRF-NLL 2.18M · DER 9.33%)</option>
           </select>
           <span id="lab-neural-status-badge" class="badge-ok" style="font-size:0.72rem;">PyTorch : vérification…</span>
@@ -3004,6 +3004,8 @@
           loadMetarabReferential();
         }
       } else if (tabId === 'tab-lab') {
+        const lSel = document.getElementById('lab-engine-select');
+        if (lSel) lSel.value = selectedNeuroArchitecture;
         vocalizeAndAnalyze();
       }
     }
@@ -3151,7 +3153,7 @@
 
       latestAutomatonTrace = v.automaton_trace || [];
       highlightAutomatonState(latestAutomatonTrace.length > 0 ? latestAutomatonTrace[latestAutomatonTrace.length - 1].state_after : 'q0');
-      runDifferentialDiagnostic();
+      runDifferentialDiagnostic('lab');
     }
 
     function escapeHtmlSafe(val) {
@@ -3720,18 +3722,24 @@
       }
     }
 
-    async function runDifferentialDiagnostic() {
+    async function runDifferentialDiagnostic(source = 'diag') {
       const diagEl = document.getElementById('diag-learner-input');
       const labEl = document.getElementById('arabic-input');
-      const textEl = diagEl || labEl;
+      const textEl = (source === 'lab' ? (labEl || diagEl) : (diagEl || labEl));
       const refEl = document.getElementById('diagnostic-ref-input');
       const sandhiEl = document.getElementById('diag-chk-sandhi') || document.getElementById('chk-sandhi');
       if (!textEl) return;
 
       const text = textEl.value.trim();
       if (!text) return;
-      if (diagEl && labEl && diagEl.value !== labEl.value) {
-        labEl.value = diagEl.value;
+      if (source === 'lab') {
+        if (diagEl && labEl && diagEl.value !== labEl.value) {
+          diagEl.value = labEl.value;
+        }
+      } else {
+        if (diagEl && labEl && diagEl.value !== labEl.value) {
+          labEl.value = diagEl.value;
+        }
       }
       const reference_text = refEl ? refEl.value.trim() : '';
       const apply_sandhi = sandhiEl ? sandhiEl.checked : true;
@@ -3751,10 +3759,7 @@
         });
         if (resp.ok) {
           const data = await resp.json();
-          const pill = document.getElementById('diag-active-engine-pill');
-          if (pill && data.model_architecture) {
-            pill.textContent = data.model_architecture;
-          }
+          updateNeuralStatusBadges();
           renderDifferentialDiagnostic(data);
         }
       } catch (e) {}

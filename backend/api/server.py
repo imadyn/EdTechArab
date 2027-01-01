@@ -146,7 +146,7 @@ def handle_vocalize_request(payload: Dict[str, Any]) -> Tuple[int, Dict[str, Any
             "proposed_segments": segments,
         }
 
-    architecture = str(payload.get("architecture", "FiboTriTransformer200")).strip()
+    architecture = str(payload.get("architecture", "FiboTriNet200")).strip()
     raw_kernels = payload.get("cnn_kernels", (3, 5))
     if isinstance(raw_kernels, str):
         cnn_kernels = tuple(int(k.strip()) for k in raw_kernels.split(",") if k.strip().isdigit()) or (3, 5)
@@ -259,7 +259,7 @@ def handle_diagnostic_scaffold_request(payload: Dict[str, Any]) -> Tuple[int, Di
 
     ref_raw = payload.get("reference_text")
     reference_text = str(ref_raw).strip() if ref_raw is not None and str(ref_raw).strip() else None
-    architecture = str(payload.get("architecture") or "FiboTriTransformer200")
+    architecture = str(payload.get("architecture") or "FiboTriNet200")
     result = diagnose_vocalization_differential(
         observed_text=text,
         reference_text=reference_text,

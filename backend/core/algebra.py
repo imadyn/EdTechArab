@@ -988,7 +988,10 @@ def reconstruct_vocalized_text(tokens: List[LetterToken]) -> str:
             elif y == 1:
                 out.append(ch + SUKUN)
             elif y == 2:
-                out.append(ch + FATHA)
+                if ch == "ا" and tok.pos_in_word == 0 and next_char == "ل" and tok.word_len >= 3:
+                    out.append(ch)
+                else:
+                    out.append(ch + FATHA)
             elif y == 3:
                 out.append(ch + KASRA)
             elif y == 4:

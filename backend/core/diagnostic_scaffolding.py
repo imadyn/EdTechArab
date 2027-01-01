@@ -1241,7 +1241,7 @@ def diagnose_vocalization_differential(
     reference_text: Optional[str] = None,
     apply_sandhi: bool = True,
     lang: str = "fr",
-    architecture: str = "FiboTriTransformer200",
+    architecture: str = "FiboTriNet200",
 ) -> Dict[str, Any]:
     """
     Exécute un diagnostic différentiel couplé par distance de Levenshtein (Tripolaire M,
@@ -1249,7 +1249,7 @@ def diagnose_vocalization_differential(
     du treillis Fibonacci-CRF (ΔS, indice de sévérité δ), puis génère le scaffolding en 3 niveaux.
     """
     lang_norm = normalize_lang(lang)
-    arch_norm = "FiboTriNet200" if str(architecture or "").strip() == "FiboTriNet200" else "FiboTriTransformer200"
+    arch_norm = "FiboTriTransformer200" if str(architecture or "").strip() == "FiboTriTransformer200" else "FiboTriNet200"
     arch_spec = get_model_architecture_spec(arch_norm)
     obs_clean = clean_and_normalize_arabic(observed_text)
     ref_clean = clean_and_normalize_arabic(reference_text) if reference_text and reference_text.strip() else ""
