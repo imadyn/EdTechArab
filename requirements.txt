@@ -1,14 +1,22 @@
 # Dépendances Python pour FiboTri-Tachkil Studio (Multilingue FR / EN / AR)
 # Note : Le POC fonctionne immédiatement avec la bibliothèque standard Python 3.9+
-# et active automatiquement FastAPI / PyTorch / MySQL 8.0 / PostgreSQL lorsqu'ils sont installés.
+# et active automatiquement FastAPI / PyTorch / MySQL 8.0 lorsqu'ils sont installés.
+#
+# Ubuntu / Debian 23.04+ (PEP 668 externally-managed-environment) :
+#   sudo apt update && sudo apt install -y python3-venv python3-pip
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install --upgrade pip
+#   # Recommandé sans GPU NVIDIA (évite ~2,5 Go CUDA) :
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
 
 pydantic>=2.0.0
 fastapi>=0.110.0
-uvicorn[standard]>=0.29.0
+uvicorn>=0.29.0
+websockets>=12.0
 torch>=2.1.0
 numpy>=1.26.0
 mysql-connector-python>=8.4.0
-psycopg2-binary>=2.9.9
 pytest>=8.0.0
 
 # Option A : Synthèse vocale TTS arabe neuronale (désambiguïsée par Tachkīl)

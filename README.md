@@ -37,9 +37,31 @@
 ```bash
 git clone https://github.com/imadyn/EdTechArab.git
 cd EdTechArab
+```
+
+**Ubuntu / Debian / Linux** *(uses a virtual environment to avoid PEP 668 `externally-managed-environment` errors on Ubuntu 23.04 / 24.04+)*:
+```bash
+sudo apt update && sudo apt install -y python3-venv python3-pip
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+
+# Recommended on CPU-only Linux machines (avoids downloading ~2.5 GB of CUDA wheels):
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
 pip install -r requirements.txt
 ```
-*(Optional for neural PoC training on CPU/GPU: `pip install torch`; already included in `requirements.txt`. Optional for offline ONNX Arabic TTS: install `piper-tts` and place an Arabic `*.onnx` model inside `data/tts_models/`.)*
+*(If your Linux machine has an NVIDIA GPU, skip the `--index-url .../cpu` line so `pip install -r requirements.txt` installs CUDA-enabled PyTorch directly.)*
+
+**Windows (PowerShell)**:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+*(Optional for offline ONNX Arabic TTS: install `piper-tts` and place an Arabic `*.onnx` model inside `data/tts_models/`.)*
 
 ### 2.2 Run the Hybrid Web Studio (Home Page + Laboratory Hub — FR / EN / AR)
 ```bash

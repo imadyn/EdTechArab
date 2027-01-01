@@ -35,9 +35,38 @@
 
 ## 2. Démarrage Rapide
 
-```powershell
-pip install -r requirements.txt
+### Installation (Ubuntu / Linux & Windows)
 
+```bash
+git clone https://github.com/imadyn/EdTechArab.git
+cd EdTechArab
+```
+
+**Ubuntu / Debian / Linux** *(environnement virtuel recommandé pour éviter l'erreur PEP 668 `externally-managed-environment` sous Ubuntu 23.04 / 24.04+)* :
+```bash
+sudo apt update && sudo apt install -y python3-venv python3-pip
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+
+# Recommandé sur machine CPU uniquement (évite le téléchargement CUDA de ~2,5 Go) :
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+pip install -r requirements.txt
+```
+*(Si votre machine Linux dispose d'un GPU NVIDIA, ignorez la ligne `--index-url .../cpu` pour installer PyTorch avec support CUDA.)*
+
+**Windows (PowerShell)** :
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Lancement du Studio
+
+```powershell
 # Les checkpoints pré-entraînés sont déjà inclus dans data/checkpoints/
 # (fibotrinet200_poc.pt et fibotritransformer200_poc.pt) — lancement direct :
 python run_studio.py --host 127.0.0.1 --port 8000
